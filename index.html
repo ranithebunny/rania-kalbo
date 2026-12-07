@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>RANIA KALBO — Delivery Service</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Nunito:wght@400;700;800&family=Press+Start+2P&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#FFF5E9;--red:#A94545;--burg:#702D30;--green:#526955;--pink:#F1C9CE;--brown:#9A806D;--snow:#F4F1FA;--night:#181F2E;--gold:#C1895B;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit;border-radius:0}
+body{margin:0;background:var(--cream) radial-gradient(var(--pink) 2px,transparent 2px) 0 0/24px 24px;color:var(--burg);font:17px/1.5 Nunito,system-ui,sans-serif;min-height:100vh}
+h1,h2,.px,button,.tag{font-family:"Press Start 2P",monospace;font-weight:400}
+h1{font-size:clamp(15px,4.4vw,28px);line-height:1.5;color:var(--red);margin:0}
+h2{font-size:14px;margin:0 0 14px;color:var(--red);line-height:1.6}
+svg{display:block;image-rendering:pixelated}
+.wrap{max-width:1040px;margin:0 auto;padding:16px}
+.win{background:var(--cream);border:3px solid var(--burg);box-shadow:6px 6px 0 var(--burg)}
+.bar{background:var(--red);color:var(--cream);display:flex;justify-content:space-between;align-items:center;padding:8px 10px;font:10px "Press Start 2P",monospace;border-bottom:3px solid var(--burg)}
+.bar i{display:inline-block;width:12px;height:12px;background:var(--cream);border:2px solid var(--burg);margin-left:6px}
+.pad{padding:20px}
+.btn{background:var(--red);color:var(--cream);border:3px solid var(--burg);box-shadow:4px 4px 0 var(--burg);padding:12px 14px;font-size:11px;cursor:pointer;line-height:1.4}
+.btn:hover{background:var(--burg)}.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--burg)}
+.btn.alt{background:var(--cream);color:var(--burg)}.btn.alt:hover{background:var(--pink)}
+.btn.sm{padding:8px 10px;font-size:9px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+input{font:700 20px Nunito,sans-serif;text-transform:uppercase;letter-spacing:3px;width:100%;padding:12px;border:3px solid var(--burg);background:#fff;color:var(--burg);box-shadow:inset 3px 3px 0 var(--pink)}
+.gate{max-width:560px;margin:6vh auto 0}
+.hero{display:flex;gap:14px;align-items:flex-end;justify-content:center;margin-bottom:18px}
+.err{color:var(--red);font-weight:800;min-height:26px;margin:10px 0 0}
+.shake{animation:sh .35s steps(4)}@keyframes sh{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.prog{height:28px;border:3px solid var(--burg);background:#fff;padding:3px;margin-top:14px}.prog b{display:block;height:100%;width:0;background:repeating-linear-gradient(90deg,var(--green) 0 12px,var(--cream) 12px 15px)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:20px}
+.top .row{display:flex;gap:10px;flex-wrap:wrap}
+.desk{display:grid;grid-template-columns:112px 1fr;gap:24px;align-items:start}
+.icons{display:grid;gap:16px}
+.ic{background:none;border:3px solid transparent;padding:8px 4px;display:flex;flex-direction:column;align-items:center;gap:8px;cursor:pointer;color:var(--burg)}
+.ic .tag{background:var(--burg);color:var(--cream);font-size:8px;padding:5px 6px;line-height:1.3}
+.ic:hover{border-color:var(--pink)}.ic[aria-selected=true]{background:var(--pink);border-color:var(--red);box-shadow:4px 4px 0 var(--burg)}
+.ic[aria-selected=true] .tag{background:var(--red)}
+@media(max-width:720px){.desk{grid-template-columns:1fr;gap:18px}.icons{grid-template-columns:repeat(5,1fr);gap:4px}.ic .tag{font-size:6px;padding:4px 3px}.pad{padding:16px}.wrap{padding:12px}}
+.paper{background:#fff;border:3px solid var(--burg);padding:22px 24px;font:500 28px/1.35 Caveat,cursive;white-space:pre-wrap;background-image:repeating-linear-gradient(transparent 0 36px,var(--pink) 36px 38px);background-attachment:local}
+.badge{display:inline-flex;gap:10px;align-items:center;background:var(--gold);color:var(--night);border:3px solid var(--burg);box-shadow:4px 4px 0 var(--burg);padding:10px 12px;font:10px/1.6 "Press Start 2P",monospace;margin-bottom:18px}
+.card{border:3px solid var(--burg);background:#fff;padding:14px;margin-bottom:16px;display:flex;gap:14px;justify-content:space-between;align-items:center;flex-wrap:wrap;box-shadow:4px 4px 0 var(--pink)}
+.card p{margin:2px 0 0;color:var(--brown)}.coupon{border-style:dashed}.coupon.on{background:var(--pink)}.coupon.on b{text-decoration:line-through}
+.env{display:block;width:100%;text-align:left;margin-bottom:14px}
+.note{border:3px solid var(--burg);background:var(--snow);padding:14px 16px;margin:-4px 0 16px;font:500 26px/1.3 Caveat,cursive}
+.opts{display:grid;gap:10px;margin:14px 0}.opts .btn{text-align:left;font-family:Nunito,sans-serif;font-weight:800;font-size:16px}
+.opts .ok{background:var(--green)}.opts .no{background:var(--brown)}
+.hud{display:flex;justify-content:space-between;font:9px "Press Start 2P",monospace;margin-bottom:10px;gap:6px;flex-wrap:wrap}
+#cv{width:100%;max-width:360px;display:block;margin:0 auto;border:3px solid var(--burg);box-shadow:5px 5px 0 var(--burg);background:var(--night);touch-action:none;image-rendering:pixelated}
+.cen{text-align:center;margin-top:16px}
+.frame{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;border:3px solid var(--burg);background:var(--red);padding:14px;box-shadow:5px 5px 0 var(--burg);margin-bottom:16px}
+.slot{background:var(--cream);border:3px solid var(--burg);box-shadow:3px 3px 0 var(--burg);display:flex;flex-direction:column;min-width:0}
+.slot.me{outline:3px solid var(--gold);outline-offset:2px}
+.slot img,.slot .empty{aspect-ratio:4/5;width:100%;object-fit:cover}
+.empty{background:var(--pink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;padding:6px;font-weight:800;font-size:14px;line-height:1.2}
+.empty b{font-size:9px}.empty small{font-size:12px;font-weight:700}
+.lab{font-size:7px;padding:7px 4px;text-align:center;background:var(--burg);color:var(--cream);line-height:1.5;overflow-wrap:anywhere}
+.slot.deco{background:var(--green);align-items:center;justify-content:center;gap:12px;padding:8px}.deco .lab{background:none}
+.booth{align-items:flex-start;justify-content:flex-start}.booth>div:last-child{flex:1 1 230px}
+.stage{position:relative;width:240px;max-width:100%;aspect-ratio:4/5;background:var(--night);border:3px solid var(--burg);display:grid;place-items:center;color:var(--cream);text-align:center;padding:10px;overflow:hidden}
+.stage video,.stage canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.mir{transform:scaleX(-1)}
+.cd{position:absolute;font:56px "Press Start 2P",monospace;color:var(--gold);text-shadow:4px 4px 0 var(--burg)}
+.ctl{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+@media(max-width:720px){.frame{grid-template-columns:repeat(2,1fr)}}
+@media(prefers-reduced-motion:reduce){.shake{animation:none}}
+</style></head><body>
+<div class="wrap">
+
+<!-- GATE -->
+<section id="gate" class="gate"><div class="win">
+ <div class="bar"><span>SPECIAL_DELIVERY.EXE</span><span><i></i><i></i></span></div>
+ <div class="pad">
+  <div class="hero"><span data-sp="tree" data-px="6"></span><span data-sp="present" data-px="8"></span><span data-sp="star" data-px="6"></span></div>
+  <h1>RANIA KALBO</h1><p class="px" style="font-size:11px;color:var(--green);margin:8px 0 18px">Delivery Service</p>
+  <form id="f"><label for="code" style="font-weight:800">Type your personal code to open your package.</label>
+   <div style="display:flex;gap:10px;margin-top:10px;flex-wrap:wrap"><input id="code" autocomplete="off" autocapitalize="characters" spellcheck="false" style="flex:1 1 200px;width:auto"><button class="btn" id="open">Open</button></div>
+   <p class="err" id="err" role="alert"></p><p style="margin:0;color:var(--brown)">Your code is in the note that came with this link. Capitals don’t matter.</p>
+  </form>
+  <div id="load" hidden><p class="px" style="font-size:11px">Unwrapping memories...</p><div class="prog"><b id="pb"></b></div></div>
+ </div></div></section>
+
+<!-- DESKTOP -->
+<section id="app" hidden>
+ <div class="top"><h1 id="hi"></h1>
+  <div class="row"><button class="btn alt sm" id="snd">Sound: off</button><button class="btn alt sm" id="lock">Try another code</button></div></div>
+ <div class="desk">
+  <nav class="icons" role="tablist" aria-label="Rooms">
+   <button class="ic" role="tab" data-t="mail"><span data-sp="env" data-px="5"></span><span class="tag">MAILROOM</span></button>
+   <button class="ic" role="tab" data-t="gift"><span data-sp="present" data-px="5"></span><span class="tag">GIFT ROOM</span></button>
+   <button class="ic" role="tab" data-t="arch"><span data-sp="frame" data-px="5"></span><span class="tag">ARCHIVES</span></button>
+   <button class="ic" role="tab" data-t="game"><span data-sp="pad" data-px="5"></span><span class="tag">ARCADE</span></button>
+   <button class="ic" role="tab" data-t="photo"><span data-sp="cam" data-px="5"></span><span class="tag">PHOTOS</span></button>
+  </nav>
+  <div class="win"><div class="bar"><span id="wt"></span><span><i></i><i></i></span></div><div class="pad" id="body"></div></div>
+ </div>
+</section>
+</div>
+
+<script>
+/* =====================================================================
+   EDIT HERE: FRIENDS_DATA
+   Each key is a friend's secret code (write it in CAPITALS; guesses are
+   case-insensitive). To add a friend, copy a whole block, change the key
+   and fill in the fields:
+     slot     – this friend’s spot in the shared photo frame (1 to 7, unique)
+     name     – nickname shown in the greeting
+     title    – holiday superlative badge
+     letter   – handwritten note (\n = new line)
+     coupons  – list of { title, fine } silly coupons
+     openWhen – list of { label, note } mini-envelopes
+     trivia   – OPTIONAL list of { q, o:[answers], a:indexOfCorrect }.
+                Leave it out to use SHARED_TRIVIA below.
+   ===================================================================== */
+const FRIENDS_DATA = {
+  SNOWFLAKE: {
+    slot: 1, name: "Mia", title: "Chief Late Responder",
+    letter: "Dear Mia,\n\nYou are the only person who can answer a text three days late and still make me laugh out loud. This year I’m grateful for every voice note, every “omg wait”, and every tiny thing you remembered about me.\n\nMerry Christmas. Reply whenever. I’ll wait.\n\nLove, your favorite delivery elf",
+    coupons: [{title:"One free “I’m on my way”", fine:"Valid for one (1) fib about being nearly there."},{title:"Dinner is on me", fine:"Redeemable once, at a place with good fries."}],
+    openWhen: [{label:"Open when you need a pep talk", note:"You have survived 100% of your worst days. Stats are on your side. Go be unreasonably good at things."},{label:"Open when procrastinating", note:"Set a timer for 10 minutes. Then you’re allowed to start again tomorrow. (You won’t.)"}]
+  },
+  STARLIGHT: {
+    slot: 2, name: "Jay", title: "Official Snack Supervisor",
+    letter: "Dear Jay,\n\nYou turn every boring afternoon into a snack summit. Thank you for always bringing the good chips and the bad ideas.\n\nMerry Christmas, my friend. Save me the last cookie.\n\nLove, me",
+    coupons: [{title:"Pick the movie", fine:"Overrules all other votes. Exactly once."},{title:"A hug, redeemable anywhere", fine:"No expiry. Please don’t abuse the airport."}],
+    openWhen: [{label:"Open when you’re hungry", note:"The answer is yes, there is more in the fridge. Look behind the leftovers."},{label:"Open when you miss us", note:"We miss you louder. Call. Right now. It’s free."},{label:"Open when it’s a Monday", note:"Mondays are just Sundays wearing a costume. Be brave."}]
+  },
+  COOKIE: {
+    slot: 3, name: "Ana", title: "Head of Inside Jokes",
+    letter: "Dear Ana,\n\nNobody else understands the joke. That is the best part. Thank you for being the person I can text a single word to.\n\nMerry Christmas, you absolute legend.\n\nLove, your pal",
+    coupons: [{title:"One free rant", fine:"I will listen without fixing anything."},{title:"Skip one group chat reply", fine:"Guilt-free. I will not check read receipts."}],
+    openWhen: [{label:"Open when you’re feeling small", note:"You’re the kind of person people text first when something good happens. Remember that."},{label:"Open when you need a laugh", note:"Think about the thing. You know the one. Okay, now try to stay serious."}]
+  }
+  // , NEWCODE: { slot:4, name:"", title:"", letter:"", coupons:[], openWhen:[] }
+};
+/* Used when a friend has no trivia of their own. */
+const SHARED_TRIVIA = [
+  {q:"How many reindeer pull the sleigh (before Rudolph)?", o:["6","8","12"], a:1},
+  {q:"Which plant do you kiss someone under at Christmas?", o:["Holly","Pine","Mistletoe"], a:2},
+  {q:"What is a candy cane’s classic stripe color?", o:["Red","Blue","Green"], a:0}
+];
+/* =====================================================================
+   OUR_FRAME.EXE — SHARED PHOTO FRAME STORAGE
+   Give every friend a unique  slot: 1..7  in FRIENDS_DATA above.
+   Default is local mode: photos stay in THIS browser (good for testing).
+   To share the frame across everyone's phones, fill in the two values
+   below with your Supabase project URL and anon key, then:
+     1. Storage: create a PUBLIC bucket named  selfies
+     2. SQL editor, run:
+        create table frame_photos(slot int primary key, url text,
+          updated_at timestamptz default now());
+        alter table frame_photos enable row level security;
+        create policy "r"  on frame_photos for select using (true);
+        create policy "i"  on frame_photos for insert with check (slot between 1 and 7);
+        create policy "u"  on frame_photos for update using (true);
+        create policy "sr" on storage.objects for select using (bucket_id='selfies');
+        create policy "si" on storage.objects for insert with check (bucket_id='selfies');
+        create policy "su" on storage.objects for update using (bucket_id='selfies');
+     3. Host this file on your own site (Netlify, GitHub Pages, ...).
+        Preview pages that block outside network calls can’t reach Supabase.
+   Heads-up: these open policies let anyone holding the page overwrite
+   a slot. Fine for a friend group; tighten before sharing publicly.
+   ===================================================================== */
+const SUPABASE_URL = "";   // e.g. "https://abcd1234.supabase.co"
+const SUPABASE_KEY = "";   // the public "anon" key
+const SLOT_COUNT = 7;
+
+/* ===================== END OF EDIT ZONE ===================== */
+
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const PAL={R:"#A94545",B:"#702D30",G:"#526955",P:"#F1C9CE",N:"#9A806D",S:"#F4F1FA",K:"#181F2E",Y:"#C1895B",W:"#FFF5E9",V:"#9B93B8"};
+const SPR={
+ present:["...GG...","..G..G..","RRRGGRRR","RRRGGRRR","GGGGGGGG","RRRGGRRR","RRRGGRRR","BBBGGBBB"],
+ tree:["....Y....","...GGG...","..GGYGG..","...GGG...","..GGGGG..",".GGYGGGG.","..GGGGG..",".GGGGGYG.","GGGGGGGGG","....N....","....N...."],
+ star:["...Y...","...Y...","YYYYYYY",".YYYYY.","..YYY..",".YY.YY.","Y.....Y"],
+ cane:[".RRR.","R...R","P....","R....","P....","R....","P...."],
+ coal:["..KKK..",".KKKKK.","KKNKKKK","KKKKKKK",".KKKKK.","..KK..."],
+ snow:["..VVV..",".VSSSV.","VSSSSSV","VSSSSSV",".VSSSV.","..VVV.."],
+ env:["BBBBBBBBBB","BPBPPPPBPB","BPPBPPBPPB","BPPPBBPPPB","BPPPPPPPPB","BPPPPPPPPB","BBBBBBBBBB"],
+ pad:[".GGGGGGGG.","GGWGGGGRGG","GWWWGGRGRG","GGWGGGGRGG","GGGGGGGGGG","GG..GG..GG"],
+ frame:["NNNNNNNN","NWWWWWWN","NWPPPWYN","NWWGGWWN","NWGGGGWN","NWWWWWWN","NNNNNNNN"],
+ cam:["...BBBB...","BBBBBBBBBB","BPPPPPPPPB","BPPBBBBPPB","BPPBWWBPPB","BPPBBBBPPB","BBBBBBBBBB"]
+};
+function sp(k,px){const m=SPR[k],h=m.length,w=m[0].length;let r="";m.forEach((row,y)=>[...row].forEach((c,x)=>{if(PAL[c])r+=`<rect x="${x}" y="${y}" width="1" height="1" fill="${PAL[c]}"/>`}));
+ return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w*px}" height="${h*px}" shape-rendering="crispEdges">${r}</svg>`}
+$$("[data-sp]").forEach(e=>e.innerHTML=sp(e.dataset.sp,+e.dataset.px));
+const IMG={};Object.keys(SPR).forEach(k=>{IMG[k]=new Image();IMG[k].src="data:image/svg+xml,"+encodeURIComponent(sp(k,8))});
+
+/* storage (per friend, fails quietly if blocked) */
+let CODE="",F=null;
+const K=k=>"ltt:"+CODE+":"+k;
+const store=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(K(k)));localStorage.setItem(K(k),JSON.stringify(v))}catch(e){return null}};
+
+/* retro sound — off by default */
+let snd=false,AC;
+function beep(f,d=.08,t="square",v=.05,delay=0){if(!snd)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain(),s=AC.currentTime+delay;o.type=t;o.frequency.value=f;g.gain.setValueAtTime(v,s);g.gain.exponentialRampToValueAtTime(.0001,s+d);o.connect(g);g.connect(AC.destination);o.start(s);o.stop(s+d)}catch(e){}}
+const chime=()=>[523,659,784,1047].forEach((f,i)=>beep(f,.15,"square",.05,i*.09));
+$("#snd").onclick=e=>{snd=!snd;e.target.textContent="Sound: "+(snd?"on":"off");beep(660,.1)};
+
+/* gate */
+$("#f").onsubmit=e=>{e.preventDefault();
+ const c=$("#code").value.trim().toUpperCase();
+ if(!FRIENDS_DATA[c]){$("#err").textContent="That code isn’t on the delivery list. Check your note and try again.";const g=$("#gate .win");g.classList.remove("shake");void g.offsetWidth;g.classList.add("shake");beep(160,.25,"sawtooth");return}
+ CODE=c;F=FRIENDS_DATA[c];$("#err").textContent="";$("#f").hidden=true;$("#load").hidden=false;
+ let p=0;const pb=$("#pb"),iv=setInterval(()=>{p+=1;pb.style.width=Math.min(100,p*8.4)+"%";beep(300+p*40,.04);if(p>=12){clearInterval(iv);chime();start()}},140)};
+function start(){$("#gate").hidden=true;$("#app").hidden=false;$("#hi").textContent="Hi, "+F.name+"!";tab("mail")}
+$("#lock").onclick=()=>{stopGame();stopCam();$("#app").hidden=true;$("#gate").hidden=false;$("#f").hidden=false;$("#load").hidden=true;$("#pb").style.width="0";$("#code").value="";$("#code").focus();CODE="";F=null;beep(330,.15)};
+
+/* rooms */
+const NAMES={mail:"MAILROOM.EXE",gift:"GIFTROOM.EXE",arch:"ARCHIVES.EXE",game:"ARCADE.EXE",photo:"OUR_FRAME.EXE"};
+$$(".ic").forEach(b=>b.onclick=()=>{beep(520,.05);tab(b.dataset.t)});
+function tab(t){stopGame();stopCam();$$(".ic").forEach(b=>b.setAttribute("aria-selected",b.dataset.t===t));$("#wt").textContent=NAMES[t];ROOM[t]()}
+const ROOM={
+ mail(){$("#body").innerHTML=`<h2>The Mailroom</h2><div class="badge"><span data-sp="star" data-px="3"></span>${F.title}</div><div class="paper">${F.letter}</div>`;$$("#body [data-sp]").forEach(e=>e.innerHTML=sp(e.dataset.sp,+e.dataset.px))},
+ gift(){const cl=store("c")||{};
+  $("#body").innerHTML=`<h2>Coupons</h2>`+F.coupons.map((c,i)=>`<div class="card coupon ${cl[i]?"on":""}"><div><b>${c.title}</b><p>${c.fine}</p></div><button class="btn sm" data-c="${i}">${cl[i]?"Claimed":"Claim Coupon"}</button></div>`).join("")
+  +`<h2 style="margin-top:26px">Open when...</h2>`+F.openWhen.map((o,i)=>`<button class="btn alt env" data-e="${i}" aria-expanded="false">${o.label}</button><div class="note" id="n${i}" hidden>${o.note}</div>`).join("")},
+ arch(){T={i:0,s:0};quiz()},
+ photo(){photoRoom()},
+ game(){$("#body").innerHTML=`<h2>Present Catcher</h2><div class="hud"><span id="ht">TIME 20</span><span id="hs">SCORE 0</span><span id="hb">BEST ${store("b")||0}</span></div><canvas id="cv" width="320" height="400"></canvas><p class="cen" id="gm" style="margin-bottom:0">Slide to catch presents, candy canes and stars. Dodge coal and snowballs. 20 seconds.</p><div class="cen"><button class="btn" id="go">Start</button></div>`;game()}
+};
+$("#body").onclick=e=>{const b=e.target.closest("button");if(!b)return;
+ if(b.dataset.c!==undefined){const cl=store("c")||{};cl[b.dataset.c]=!cl[b.dataset.c];store("c",cl);cl[b.dataset.c]?chime():beep(250,.1);ROOM.gift()}
+ if(b.dataset.e!==undefined){const n=$("#n"+b.dataset.e),o=n.hidden;n.hidden=!o;b.setAttribute("aria-expanded",o);beep(o?700:400,.08)}
+ if(b.dataset.q!==undefined)answer(+b.dataset.q,b);
+ if(b.id==="nq"){T.i++;quiz()}if(b.id==="rq"){T={i:0,s:0};quiz()}};
+
+/* archives: trivia */
+let T;const TQ=()=>F.trivia||SHARED_TRIVIA;
+function quiz(){const q=TQ()[T.i];
+ if(!q){const n=TQ().length;$("#body").innerHTML=`<h2>Archive complete</h2><p class="px" style="font-size:12px;line-height:1.8">You got ${T.s} of ${n}.</p><p>${T.s===n?"Perfect. You were clearly paying attention.":"Not bad. The archive forgives you."}</p><button class="btn" id="rq">Play again</button>`;if(T.s===n)chime();return}
+ $("#body").innerHTML=`<h2>Question ${T.i+1} of ${TQ().length}</h2><p style="font-weight:800;font-size:19px;margin:0">${q.q}</p><div class="opts">${q.o.map((o,i)=>`<button class="btn" data-q="${i}">${o}</button>`).join("")}</div><div id="fb"></div>`}
+function answer(i,b){const q=TQ()[T.i];if($(".opts").dataset.done)return;$(".opts").dataset.done=1;
+ $$(".opts .btn").forEach((x,j)=>{x.classList.add(j===q.a?"ok":"no");x.disabled=true});
+ if(i===q.a){T.s++;chime()}else beep(150,.25,"sawtooth");
+ $("#fb").innerHTML=`<p style="font-weight:800">${i===q.a?"Correct!":"Not this time."}</p><button class="btn" id="nq">${T.i+1<TQ().length?"Next question":"See results"}</button>`}
+
+/* ---------- photo persistence: swap this object to change backends ---------- */
+const REMOTE=!!(SUPABASE_URL&&SUPABASE_KEY);
+const HD=(x={})=>({apikey:SUPABASE_KEY,Authorization:"Bearer "+SUPABASE_KEY,...x});
+const PhotoStore={
+ /* load() -> { slotNumber: imageSrc } */
+ async load(){
+  if(!REMOTE){try{return JSON.parse(localStorage.getItem("ltt:frame"))||{}}catch(e){return {}}}
+  const r=await fetch(SUPABASE_URL+"/rest/v1/frame_photos?select=slot,url,updated_at",{headers:HD()});
+  if(!r.ok)throw new Error("load "+r.status);
+  const o={};(await r.json()).forEach(x=>o[x.slot]=x.url+"?v="+encodeURIComponent(x.updated_at));return o},
+ /* save(slot, jpegBlob, dataUrl) */
+ async save(slot,blob,dataUrl){
+  if(!REMOTE){const o=await this.load();o[slot]=dataUrl;localStorage.setItem("ltt:frame",JSON.stringify(o));return}
+  const p="slot-"+slot+".jpg";
+  let r=await fetch(`${SUPABASE_URL}/storage/v1/object/selfies/${p}`,{method:"POST",headers:HD({"Content-Type":"image/jpeg","x-upsert":"true"}),body:blob});
+  if(!r.ok)throw new Error("upload "+r.status);
+  r=await fetch(SUPABASE_URL+"/rest/v1/frame_photos",{method:"POST",headers:HD({"Content-Type":"application/json",Prefer:"resolution=merge-duplicates"}),body:JSON.stringify({slot,url:`${SUPABASE_URL}/storage/v1/object/public/selfies/${p}`,updated_at:new Date().toISOString()})});
+  if(!r.ok)throw new Error("row "+r.status)}
+};
+
+/* ---------- photobooth ---------- */
+const PW=240,PHT=300;let PHOTOS={},B={};
+const nameOf=n=>{const f=Object.values(FRIENDS_DATA).find(x=>x.slot===n);return f?f.name:"Friend "+n};
+function stopCam(){if(B.tm)clearInterval(B.tm);if(B.stream)B.stream.getTracks().forEach(t=>t.stop());B={}}
+function cover(x,im,sw,sh,dx,dy,dw,dh,mir){const s=Math.max(dw/sw,dh/sh),w=sw*s,h=sh*s;x.save();x.beginPath();x.rect(dx,dy,dw,dh);x.clip();
+ if(mir){x.translate(dx*2+dw,0);x.scale(-1,1)}x.drawImage(im,dx+(dw-w)/2,dy+(dh-h)/2,w,h);x.restore()}
+function fx(c,f){if(f==="orig")return;const d=c.getImageData(0,0,PW,PHT),p=d.data;
+ for(let i=0;i<p.length;i+=4){let r=p[i],g=p[i+1],b=p[i+2];
+  if(f==="bw"){r=g=b=(.3*r+.59*g+.11*b-128)*1.5+128}
+  else if(f==="warm"){r=r*1.1+14;g=g*1.02+4;b=b*.82}
+  else{r=r*.65+86;g=g*.65+78;b=b*.65+80}
+  p[i]=r;p[i+1]=g;p[i+2]=b}c.putImageData(d,0,0)}
+function renderFrame(){let h="";
+ for(let n=1;n<=SLOT_COUNT;n++){const src=PHOTOS[n];
+  h+=`<div class="slot ${n===F.slot?"me":""}">${src?`<img src="${src}" alt="Selfie of ${nameOf(n)}">`:`<div class="empty"><span data-sp="star" data-px="4"></span><b class="px">SLOT ${n}</b><span>${nameOf(n)}</span><small>Snap your selfie!</small></div>`}<div class="lab px">${n===F.slot?"YOU: ":""}${nameOf(n)}</div></div>`}
+ h+=`<div class="slot deco"><span data-sp="tree" data-px="8"></span><div class="lab px">MERRY!</div></div>`;
+ $("#fr").innerHTML=h;$$("#fr [data-sp]").forEach(e=>e.innerHTML=sp(e.dataset.sp,+e.dataset.px))}
+async function photoRoom(){
+ B={mirror:true,count:true,filter:"orig"};
+ $("#body").innerHTML=`<h2>Our frame</h2><div id="fr" class="frame"></div>
+ <div class="cen" style="margin:0 0 8px"><button class="btn alt sm" id="dl">Download Group Frame (PNG)</button><div id="dlo" style="margin-top:12px"></div></div>
+ <h2 style="margin-top:28px">Photobooth: slot ${F.slot}</h2>
+ <div class="card booth"><div class="stage"><video id="vd" playsinline muted hidden></video><canvas id="pv" width="${PW}" height="${PHT}" hidden></canvas><div class="cd" id="cd" hidden></div><div id="ph0">Camera is off.<br>Start it, or use your phone camera.</div></div>
+ <div><div class="ctl"><button class="btn sm" id="cam">Start camera</button><button class="btn alt sm" id="mir">Mirror: on</button><button class="btn alt sm" id="cnt">Countdown: 3s</button><button class="btn sm" id="snap" hidden>Snap</button><button class="btn alt sm" id="rt" hidden>Retake</button>
+ <label class="btn alt sm" style="display:inline-block;cursor:pointer">Use phone camera<input type="file" accept="image/*" capture="user" id="fi" hidden></label></div>
+ <div class="ctl" id="flt" hidden>${[["orig","Original"],["bw","B&amp;W"],["warm","Cozy warm"],["pastel","Pastel"]].map(f=>`<button class="btn sm ${f[0]==="orig"?"":"alt"}" data-f="${f[0]}">${f[1]}</button>`).join("")}</div>
+ <button class="btn" id="sv" hidden>Save to slot ${F.slot}</button><p class="err" id="pm" role="status"></p></div></div>`;
+ renderFrame();
+ const msg=t=>$("#pm").textContent=t;
+ PhotoStore.load().then(o=>{PHOTOS=o;if($("#fr"))renderFrame()}).catch(()=>msg("Couldn’t load the shared frame. Check the Supabase settings."));
+ const paint=()=>{const c=$("#pv").getContext("2d");c.drawImage(B.raw,0,0);fx(c,B.filter);$$("#flt button").forEach(b=>{const on=b.dataset.f===B.filter;b.classList.toggle("alt",!on);b.setAttribute("aria-pressed",on)})};
+ const shot=raw=>{B.raw=raw;$("#vd").hidden=true;$("#ph0").hidden=true;$("#pv").hidden=false;$("#snap").hidden=true;["#rt","#sv","#flt"].forEach(s=>$(s).hidden=false);paint()};
+ const take=()=>{const v=$("#vd"),raw=document.createElement("canvas");raw.width=PW;raw.height=PHT;cover(raw.getContext("2d"),v,v.videoWidth,v.videoHeight,0,0,PW,PHT,B.mirror);beep(1200,.05);shot(raw)};
+ $("#cam").onclick=async()=>{msg("");try{B.stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:"user",width:{ideal:960},height:{ideal:1200}},audio:false});
+  const v=$("#vd");v.srcObject=B.stream;await v.play();v.classList.toggle("mir",B.mirror);v.hidden=false;$("#ph0").hidden=true;$("#snap").hidden=false;$("#cam").hidden=true}
+  catch(e){msg("The camera is blocked or unavailable. Tap “Use phone camera” to take or pick a photo instead.")}};
+ $("#mir").onclick=e=>{B.mirror=!B.mirror;e.target.textContent="Mirror: "+(B.mirror?"on":"off");$("#vd").classList.toggle("mir",B.mirror)};
+ $("#cnt").onclick=e=>{B.count=!B.count;e.target.textContent=B.count?"Countdown: 3s":"Instant snap"};
+ $("#snap").onclick=()=>{if(!B.count)return take();let n=3;const cd=$("#cd"),sb=$("#snap");cd.hidden=false;cd.textContent=n;beep(500,.1);sb.disabled=true;
+  B.tm=setInterval(()=>{n--;if(n>0){cd.textContent=n;beep(500,.1)}else{clearInterval(B.tm);cd.hidden=true;sb.disabled=false;take()}},1000)};
+ $("#rt").onclick=()=>{B.raw=null;$("#pv").hidden=true;["#rt","#sv","#flt"].forEach(s=>$(s).hidden=true);if(B.stream){$("#vd").hidden=false;$("#snap").hidden=false}else $("#ph0").hidden=false;msg("")};
+ $("#flt").onclick=e=>{const b=e.target.closest("button");if(b){B.filter=b.dataset.f;beep(700,.05);paint()}};
+ $("#fi").onchange=e=>{const f=e.target.files[0];if(!f)return;const im=new Image(),u=URL.createObjectURL(f);
+  im.onload=()=>{const raw=document.createElement("canvas");raw.width=PW;raw.height=PHT;cover(raw.getContext("2d"),im,im.width,im.height,0,0,PW,PHT,false);URL.revokeObjectURL(u);shot(raw)};
+  im.onerror=()=>msg("That file couldn’t be read as a photo. Try another.");im.src=u;e.target.value=""};
+ $("#sv").onclick=()=>{const cv=$("#pv"),url=cv.toDataURL("image/jpeg",.82);$("#sv").disabled=true;msg("Saving...");
+  cv.toBlob(async b=>{try{await PhotoStore.save(F.slot,b,url);PHOTOS[F.slot]=url;chime();renderFrame();msg("Saved! You’re in the frame.")}catch(e){msg("Save failed. Check your connection and try again.")}$("#sv").disabled=false},"image/jpeg",.82)};
+ $("#dl").onclick=dlFrame}
+
+/* ---------- Download Group Frame (PNG) ---------- */
+async function dlFrame(){
+ try{await document.fonts.load('20px "Press Start 2P"')}catch(e){}
+ const ims={};await Promise.all(Object.entries(PHOTOS).map(([n,s])=>new Promise(r=>{const i=new Image();i.crossOrigin="anonymous";i.onload=()=>{ims[n]=i;r()};i.onerror=r;i.src=s})));
+ const W=1200,H=1000,c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d");
+ const spr=(k,px,py,w)=>{x.imageSmoothingEnabled=false;const im=IMG[k];x.drawImage(im,px,py,w,w*im.height/im.width);x.imageSmoothingEnabled=true};
+ const txt=(t,px,py,size,col,al="center")=>{x.font=`${size}px "Press Start 2P",monospace`;x.fillStyle=col;x.textAlign=al;x.fillText(t,px,py)};
+ x.fillStyle="#A94545";x.fillRect(0,0,W,H);x.fillStyle="#FFF5E9";x.fillRect(18,18,W-36,H-36);
+ x.strokeStyle="#702D30";x.lineWidth=6;x.strokeRect(10,10,W-20,H-20);x.strokeRect(24,24,W-48,H-48);
+ spr("star",60,50,56);spr("star",W-116,50,56);spr("tree",120,56,60);spr("present",W-190,64,56);
+ txt("RANIA KALBO",W/2,96,36,"#A94545");txt("OUR_FRAME.EXE",W/2,138,16,"#526955");
+ const cw=245,ph=306,lh=44,gap=40;
+ for(let n=1;n<=8;n++){const cx=50+((n-1)%4)*(cw+gap),cy=170+Math.floor((n-1)/4)*(ph+lh+gap),h=ph+lh;
+  x.fillStyle="#702D30";x.fillRect(cx+8,cy+8,cw,h);x.fillStyle="#FFF5E9";x.fillRect(cx,cy,cw,h);
+  if(n>SLOT_COUNT){x.fillStyle="#526955";x.fillRect(cx,cy,cw,h);spr("tree",cx+cw/2-50,cy+ph/2-70,100);txt("MERRY!",cx+cw/2,cy+ph+28,12,"#FFF5E9")}
+  else{const im=ims[n];
+   if(im)cover(x,im,im.naturalWidth,im.naturalHeight,cx,cy,cw,ph,false);
+   else{x.fillStyle="#F1C9CE";x.fillRect(cx,cy,cw,ph);spr("star",cx+cw/2-24,cy+70,48);txt("SLOT "+n,cx+cw/2,cy+170,14,"#702D30");txt(nameOf(n).slice(0,14),cx+cw/2,cy+205,11,"#A94545");txt("snap yours!",cx+cw/2,cy+240,9,"#9A806D")}
+   x.fillStyle="#702D30";x.fillRect(cx,cy+ph,cw,lh);txt(nameOf(n).slice(0,16),cx+cw/2,cy+ph+28,11,"#FFF5E9")}
+  x.strokeStyle="#702D30";x.lineWidth=4;x.strokeRect(cx,cy,cw,h)}
+ txt("MERRY CHRISTMAS",W/2,950,16,"#702D30");
+ c.toBlob(b=>{const u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download="our-rania-kalbo-frame.png";document.body.appendChild(a);a.click();a.remove();
+  $("#dlo").innerHTML=`<p style="margin:0 0 8px">If the download didn’t start, press and hold the picture to save it.</p><img src="${u}" alt="Group frame preview" style="max-width:100%;border:3px solid var(--burg)">`})}
+
+/* arcade: 20-second catcher */
+let G=null;
+function stopGame(){if(G){cancelAnimationFrame(G.raf);removeEventListener("keydown",G.kd);removeEventListener("keyup",G.ku);G=null}}
+function game(){
+ const cv=$("#cv"),c=cv.getContext("2d"),W=320,H=400,S=28;c.imageSmoothingEnabled=false;
+ const g=G={t:20,s:0,x:136,items:[],sp:0,run:false,keys:{},last:0,raf:0};
+ const KIT=[["present",1],["present",1],["present",1],["cane",2],["star",3],["coal",-2],["snow",-2],["coal",-2]];
+ g.kd=e=>{if(/Arrow(Left|Right)|^[ad]$/i.test(e.key)){g.keys[e.key.toLowerCase()]=1;if(g.run)e.preventDefault()}};
+ g.ku=e=>{delete g.keys[e.key.toLowerCase()]};
+ addEventListener("keydown",g.kd);addEventListener("keyup",g.ku);
+ cv.onpointermove=e=>{const r=cv.getBoundingClientRect();g.x=Math.max(0,Math.min(W-48,(e.clientX-r.left)/r.width*W-24))};
+ function draw(){c.fillStyle="#181F2E";c.fillRect(0,0,W,H);c.fillStyle="#F4F1FA";for(let i=0;i<18;i++)c.fillRect((i*97)%W,(i*53+g.t*6)%H,3,3);
+  g.items.forEach(it=>{const im=IMG[it.k];c.drawImage(im,it.x,it.y,S,S*im.height/im.width)});
+  c.fillStyle="#702D30";c.fillRect(g.x,H-34,48,20);c.fillStyle="#9A806D";c.fillRect(g.x+4,H-30,40,12);c.fillStyle="#C1895B";c.fillRect(g.x+4,H-30,40,4)}
+ function hud(){$("#ht").textContent="TIME "+Math.ceil(g.t);$("#hs").textContent="SCORE "+g.s}
+ function end(){g.run=false;const b=store("b")||0,nb=g.s>b;if(nb)store("b",g.s);$("#hb").textContent="BEST "+Math.max(b,g.s);
+  $("#gm").textContent=`Time’s up! ${g.s} points. ${g.s<6?"Warming up.":g.s<14?"Solid elf work.":"North Pole legend."}${nb&&g.s>0?" New best!":""}`;
+  $("#go").textContent="Play again";$("#go").hidden=false;chime()}
+ function loop(ts){const dt=Math.min(.05,(ts-g.last)/1000||0);g.last=ts;
+  if(g.run){g.t-=dt;if(g.keys.arrowleft||g.keys.a)g.x-=260*dt;if(g.keys.arrowright||g.keys.d)g.x+=260*dt;g.x=Math.max(0,Math.min(W-48,g.x));
+   g.sp-=dt;if(g.sp<=0){g.sp=.45-(20-g.t)*.008;const[k,v]=KIT[Math.random()*KIT.length|0];g.items.push({k,v,x:Math.random()*(W-S),y:-S})}
+   const vy=110+(20-g.t)*7;
+   g.items=g.items.filter(it=>{it.y+=vy*dt;if(it.y+S>H-34&&it.y<H-14&&it.x+S>g.x&&it.x<g.x+48){g.s=Math.max(0,g.s+it.v);it.v>0?beep(600+it.v*150,.07):beep(130,.15,"sawtooth");hud();return false}return it.y<H});
+   hud();if(g.t<=0){g.t=0;hud();end()}}
+  draw();g.raf=requestAnimationFrame(loop)}
+ $("#go").onclick=()=>{Object.assign(g,{t:20,s:0,items:[],sp:0,run:true});$("#go").hidden=true;$("#gm").textContent="Go go go!";hud();beep(880,.1)};
+ g.raf=requestAnimationFrame(loop)}
+</script></body></html>
